@@ -1,0 +1,160 @@
+/* Estilo general para el fondo de la página */
+body {
+    background-color: #242323; /* Aquí puedes cambiar el color */
+}
+
+/* Estilo general para los elementos del menú */
+.nav-link {
+    position: relative;
+    overflow: hidden;
+    padding: 10px 15px; /* Espaciado interno para que el texto no quede pegado al borde */
+    color: #fff; /* Color de texto blanco */
+    font-size: 16px; /* Tamaño de fuente */
+    font-weight: 600; /* Negrita para hacer que los enlaces resalten */
+    transition: color 0.3s ease, background-color 0.3s ease; /* Transición suave */
+    border-radius: 5px; /* Bordes redondeados para un look más amigable */
+}
+
+.nav-link:hover {
+    color: #fff; /* Asegura que el color del texto se mantenga blanco */
+    background-color: #f8d082; /* Fondo dorado al hacer hover */
+}
+
+/* Animación de entrada del menú */
+.nav {
+    opacity: 0;
+    animation: fadeIn 1s ease-in-out forwards;
+    animation-delay: 0.5s;
+}
+
+/* Definir animación de desvanecimiento */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Animación de hover en los elementos del menú */
+.nav-link::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: #f8d082; /* Color de la línea bajo el texto */
+    bottom: 0;
+    left: -100%; /* Posición inicial fuera de la pantalla */
+    transition: left 0.3s ease; /* Animación para mover la línea */
+}
+
+.nav-link:hover::after {
+    left: 0; /* Mueve la línea al 100% al hacer hover */
+}
+
+/* Estilo para el botón de Cerrar Sesión */
+.estilo-botones {
+    background-color: #f8d082; /* Color de fondo dorado */
+    color: #2c3e50; /* Texto oscuro para contraste */
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hover y animaciones en el botón */
+.estilo-botones:hover {
+    background-color: #f39c12; /* Fondo más oscuro al hacer hover */
+    color: #fff; /* Texto blanco al hacer hover */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+    transform: scale(1.05); /* Sutil aumento de tamaño */
+}
+
+/* Eliminar borde de enfoque en el botón */
+.estilo-botones:focus {
+    outline: none;
+}
+
+/* Animación en el icono de usuario */
+.fa-user-tie {
+    transition: transform 0.3s ease;
+}
+
+.fa-user-tie:hover {
+    transform: rotate(360deg); /* Rotación completa del icono al hacer hover */
+}
+
+/* Mejora de visibilidad del menú en móviles */
+@media (max-width: 768px) {
+    .nav {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Centra los elementos en pantallas pequeñas */
+    }
+
+    .nav-link {
+        padding: 12px 20px; /* Asegura que los enlaces sean más grandes en pantallas pequeñas */
+    }
+}
+
+/* Fondo sombreado para el menú */
+header {
+    background-color: #2c3e50; /* Fondo oscuro para resaltar el menú */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Sombra sutil en el header */
+}
+
+/* Estilo del logo */
+header .bi {
+    transition: transform 0.3s ease; /* Animación para el logo */
+}
+
+header .bi:hover {
+    transform: rotate(15deg); /* Gira ligeramente el logo al pasar el cursor */
+}
+
+/* Estilo del mensaje de bienvenida */
+.title {
+    text-align: center;
+    color: #fff;
+    font-size: 1.3rem; /* Reducir tamaño para que se ajuste mejor */
+    font-weight: 600;
+    margin: 0;
+    flex-grow: 1;
+    text-transform: capitalize;
+    white-space: nowrap; /* Evita que el texto se rompa en varias líneas */
+    overflow: hidden;
+    text-overflow: ellipsis; /* Agrega puntos suspensivos si el texto es demasiado largo */
+}
+
+/* Aseguramos que el botón de cerrar sesión quede a la izquierda */
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Mantener el botón de cerrar sesión y el ícono alineados a la izquierda */
+header .d-flex {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+header .title {
+    flex-grow: 1;
+    text-align: center;
+}
+
+/* Alineación del botón de Cerrar Sesión en la esquina izquierda */
+header .d-flex a {
+    margin-right: 20px; /* Espaciado entre el botón y el ícono */
+}
+
+

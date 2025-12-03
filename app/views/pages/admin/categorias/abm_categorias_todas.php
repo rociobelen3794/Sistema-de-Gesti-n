@@ -1,0 +1,120 @@
+<?php require RUTA_APP . '/views/layout/admin/header.php'; ?>
+
+<div class="container mt-2">
+    <h2>Listado de Categorías Activas e Inactivas</h2>
+    <a href="<?php echo RUTA_URL; ?>/adminController/altaCategoriaVista" class="btn btn-primary">Agregar Categoría</a>
+
+    <?php if (!empty($data['mensaje'])) : ?>
+        <div class="alert alert-info"><?php echo htmlspecialchars($data['mensaje']); ?></div>
+    <?php endif; ?>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php if (!empty($data['categorias'])) : ?>
+                <?php foreach ($data['categorias'] as $categoria) : ?>
+                    <tr>
+                        <td><?= isset($categoria->IdCategoria) ? htmlspecialchars($categoria->IdCategoria) : 'N/A' ?></td>
+                        <td><?= isset($categoria->NombreCategoria) ? htmlspecialchars($categoria->NombreCategoria) : 'N/A' ?></td>
+                        <td><?= isset($categoria->descripcion_categoria) ? htmlspecialchars($categoria->descripcion_categoria) : 'N/A' ?></td>
+                        <td>
+                            <!-- Enlace de activar con el ID de la categoría como parámetro -->
+                            <a href="<?php echo RUTA_URL; ?>/adminController/activarCategoria/<?php echo $categoria->IdCategoria; ?>" 
+                               class="btn btn-warning" 
+                               onclick="return confirm('¿Estás seguro de reactivar esta categoría?');">Activar</a> 
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php else : ?>
+                <tr>
+                    <td colspan="4" class="no-categorias">No hay categorías registradas.</td>
+                </tr>
+            <?php endif; ?>
+        </tbody>
+    </table>
+    <div>
+        <a href="<?php echo RUTA_URL; ?>/adminController/abmCategorias" class="btn btn-action">Ver Categorías Activas</a>
+        <a href="<?php echo RUTA_URL; ?>/adminController/abmCategoriasInactivas" class="btn btn-action">Ver Categorías Inactivas</a>
+        <a href="<?php echo RUTA_URL; ?>/adminController/abmCategoriasTodas" class="btn btn-action">Ver Todas las Categorías</a>
+    </div>
+</div>
+
+<?php require RUTA_APP . '/views/layout/admin/footer.php'; ?>
+
+<!-- Agrega este código CSS directamente en tu archivo .php, dentro de un bloque <style> -->
+<style>
+    /* Estilo general para las filas de la tabla */
+    .table th, .table td {
+        background-color: rgba(255, 255, 255, 0.8); /* Fondo blanco semi-transparente */
+        border: 1px solid #ddd;
+        padding: 10px;
+        border-radius: 8px; /* Bordes redondeados */
+    }
+
+    /* Estilo para el mensaje "No hay categorías activas registradas" */
+    .table tbody tr td.no-categorias {
+        background-color: rgba(211, 211, 211, 0.8); /* Fondo gris semi-transparente */
+        color: #333; /* Texto oscuro para buen contraste */
+        font-weight: bold;
+        text-align: center;
+        padding: 20px;
+        border-radius: 10px; /* Bordes redondeados */
+    }
+
+    /* Estilo para las cabeceras de la tabla (ID, Nombre, Descripción) */
+    .table thead {
+        background-color: rgba(108, 117, 125, 0.8); /* Gris oscuro semi-transparente */
+        color: white;
+        text-align: center;
+        border-radius: 10px 10px 0 0; /* Bordes redondeados para las cabeceras */
+    }
+
+    /* Estilo para los botones */
+    .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        font-size: 16px;
+        font-weight: bold;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: all 0.3s ease; /* Transición suave */
+        cursor: pointer;
+        border: none;
+    }
+
+    /* Botón de agregar categoría */
+    .btn-primary {
+        background-color: #2c3e50; /* Azul oscuro serio */
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background-color: #34495e; /* Azul más oscuro */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Botones de acción (Ver Categorías Activas, Inactivas, Todas) */
+    .btn-action {
+        background-color: #95a5a6; /* Gris suave */
+        color: white;
+    }
+
+    .btn-action:hover {
+        background-color: #7f8c8d; /* Gris más oscuro */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Efecto al pasar el cursor sobre los botones */
+    .btn:hover {
+        transform: translateY(-2px); /* Efecto de elevación al pasar el cursor */
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); /* Sombras más pronunciadas */
+    }
+</style>
